@@ -1,2 +1,2 @@
-f=require('fs')
-f.writeFileSync((i=f.globSync('/input/*')[0]).replace(/in/g,'out'),(f.readFileSync(i)+'').replace(/.*\n/,'').replace(/(.)\1*/g,m=>m.length+m[0]))
+const fs=require('fs'),src=fs.globSync('/input/*')[0]
+fs.writeFileSync(src.replace(/in/g,'out'),(fs.readFileSync(src)+'').replace(/^[^\n]*\n/,'').replace(/(.)\1*/g,r=>r.length+r[0]))
